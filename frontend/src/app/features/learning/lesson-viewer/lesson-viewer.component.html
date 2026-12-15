@@ -1,0 +1,51 @@
+@if (isLoading()) {
+  <p class="status-text container">Loading lesson...</p>
+} @else if (!currentLesson()) {
+  <div class="container status-text">
+    <h2>Lesson not found</h2>
+    <a routerLink="/learning">Back to My Learning</a>
+  </div>
+} @else {
+  <div class="viewer-layout container">
+    <aside class="lesson-sidebar">
+      <a [routerLink]="['/courses', course()!.id]" class="back-link">&larr; {{ course()!.title }}</a>
+      <ol class="sidebar-list">
+        @for (lesson of orderedLessons(); track lesson.id) {
+          <li>
+            <button
+              type="button"
+              class="sidebar-item"
+              [class.active]="lesson.id === currentLesson()!.id"
+              (click)="goToLesson(lesson.id)"
+            >
+              <span class="index">{{ lesson.orderIndex }}</span>
+              {{ lesson.title }}
+            </button>
+          </li>
+        }
+      </ol>
+    </aside>
+
+    <main class="lesson-content">
+      <h1>{{ currentLesson()!.title }}</h1>
+
+      @if (safeVideoUrl()) {
+        <div class="video-wrapper">
+          <iframe
+            [src]="safeVideoUrl()"
+            title="Lesson video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      }
+
+      <div class="lesson-body" [innerText]="currentLesson()!.content"></div>
+
+      <div class="lesson-nav">
+        <button class="btn-secondary" (click)="markComplete()">Mark lesson complete</button>
+        <a [routerLink]="['/learning', course()!.id, 'quiz']" class="quiz-link">Ready for the quiz? &rarr;</a>
+      </div>
+    </main>
+  </div>
+}

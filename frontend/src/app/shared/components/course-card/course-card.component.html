@@ -1,0 +1,21 @@
+<a class="course-card" [routerLink]="['/courses', course().id]">
+  @if (course().thumbnailUrl) {
+    <img class="thumbnail" [src]="course().thumbnailUrl" [alt]="course().title" />
+  } @else {
+    <div class="thumbnail placeholder" [style.background]="gradient()">
+      <span>{{ initials() }}</span>
+    </div>
+  }
+
+  <div class="card-body">
+    <span class="category-tag">{{ course().category }}</span>
+    <h3 class="course-title">{{ course().title }}</h3>
+    <p class="instructor-name">by {{ course().instructorName }}</p>
+
+    <div class="card-footer">
+      <app-star-rating [rating]="course().averageRating" />
+      <span class="price">{{ course().price === 0 ? 'Free' : '$' + course().price.toFixed(2) }}</span>
+    </div>
+    <p class="enrollment-count">{{ course().enrollmentCount }} students enrolled</p>
+  </div>
+</a>

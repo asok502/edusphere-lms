@@ -1,0 +1,57 @@
+<div class="quiz-page container">
+  @if (isLoading()) {
+    <p class="status-text">Loading quiz...</p>
+  } @else if (noQuizAvailable()) {
+    <div class="empty-state">
+      <h2>No quiz available</h2>
+      <p>This course doesn't have a quiz yet.</p>
+      <a routerLink="/learning" class="btn-secondary">Back to My Learning</a>
+    </div>
+  } @else if (result(); as res) {
+    <div class="result-card">
+      <h2>Quiz complete</h2>
+      <div class="score-circle">
+        <span class="score-value">{{ res.score }}/{{ res.total }}</span>
+      </div>
+      <p class="score-message">
+        @if (res.score === res.total) {
+          Perfect score! You've mastered this material.
+        } @else if (res.score / res.total >= 0.6) {
+          Solid work. Review the lessons you missed and you'll have it down cold.
+        } @else {
+          Worth a second pass through the lessons before trying again.
+        }
+      </p>
+      <a routerLink="/learning" class="btn-primary">Back to My Learning</a>
+    </div>
+  } @else if (quiz(); as q) {
+    <h1>{{ q.title }}</h1>
+    <p class="subtitle">Answer every question, then submit to see your score.</p>
+
+    <div class="question-list">
+      @for (question of q.questions; track question.id; let i = $index) {
+        <div class="question-card">
+          <h3>{{ i + 1 }}. {{ question.questionText }}</h3>
+          <div class="option-list">
+            @for (key of optionKeys; track key) {
+              <label class="option-item" [class.selected]="answers()[question.id] === key">
+                <input
+                  type="radio"
+                  [name]="'question-' + question.id"
+                  [checked]="answers()[question.id] === key"
+                  (change)="selectAnswer(question.id, key)"
+                />
+                <span class="option-key">{{ key }}</span>
+                {{ optionLabel(question, key) }}
+              </label>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <button class="btn-primary submit-btn" (click)="submit()" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Submitting...' : 'Submit Quiz' }}
+    </button>
+  }
+</div>

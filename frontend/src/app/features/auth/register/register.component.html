@@ -1,0 +1,56 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Create your account</h1>
+    <p class="subtitle">Join as a student to start learning, or as an instructor to publish courses.</p>
+
+    @if (serverError()) {
+      <div class="server-error">{{ serverError() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-field">
+        <label for="name">Full name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Ada Lovelace" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <span class="field-error">Name must be at least 2 characters.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <span class="field-error">Enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="At least 6 characters" />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <span class="field-error">Password must be at least 6 characters.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label>I am joining as a...</label>
+        <div class="role-toggle">
+          <label class="role-option" [class.selected]="form.controls.role.value === 'STUDENT'">
+            <input type="radio" formControlName="role" value="STUDENT" />
+            Student
+          </label>
+          <label class="role-option" [class.selected]="form.controls.role.value === 'INSTRUCTOR'">
+            <input type="radio" formControlName="role" value="INSTRUCTOR" />
+            Instructor
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full-width" [disabled]="submitting()">
+        {{ submitting() ? 'Creating account...' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="switch-link">Already have an account? <a routerLink="/login">Log in</a></p>
+  </div>
+</div>

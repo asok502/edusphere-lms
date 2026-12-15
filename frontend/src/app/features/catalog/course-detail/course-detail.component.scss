@@ -1,0 +1,173 @@
+.status-text {
+  padding: 48px 0;
+  color: var(--color-muted);
+}
+
+.detail-hero {
+  background: linear-gradient(135deg, #f5f3ff, #fdf2f8);
+  padding: 56px 0;
+}
+
+.detail-hero-inner {
+  max-width: 760px;
+}
+
+.category-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7c3aed;
+  background: #ede9fe;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 2.1rem;
+  margin-bottom: 14px;
+}
+
+.description {
+  color: #4b5563;
+  font-size: 1.02rem;
+  margin-bottom: 20px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 28px;
+}
+
+.dot {
+  color: #d1d5db;
+}
+
+.enroll-block {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.price-tag {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ec4899;
+}
+
+.progress-block {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 480px;
+
+  app-progress-bar {
+    flex: 1;
+  }
+}
+
+.lessons-section,
+.reviews-section {
+  padding: 48px 0;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+.lesson-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #ececf2;
+  border-radius: 12px;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: #111827;
+  font-weight: 500;
+
+  &:hover:not(.locked) {
+    border-color: var(--color-primary);
+  }
+
+  &.locked {
+    color: #9ca3af;
+    cursor: default;
+  }
+}
+
+.lesson-index {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.quiz-link {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.review-form {
+  background: #fff;
+  border: 1px solid #ececf2;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-item {
+  background: #fff;
+  border: 1px solid #ececf2;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.review-author {
+  font-weight: 650;
+}
+
+.review-comment {
+  margin: 0;
+  color: #4b5563;
+}

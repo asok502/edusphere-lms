@@ -1,0 +1,32 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <span class="brand-mark">E</span>
+      <span class="brand-name">EduSphere</span>
+    </a>
+
+    <button class="hamburger" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen()">
+      <a routerLink="/courses" routerLinkActive="active" (click)="closeMenu()">Courses</a>
+
+      @if (currentUser$ | async; as user) {
+        @if (user.role === 'STUDENT') {
+          <a routerLink="/learning" routerLinkActive="active" (click)="closeMenu()">My Learning</a>
+        }
+        @if (user.role === 'INSTRUCTOR') {
+          <a routerLink="/instructor" routerLinkActive="active" (click)="closeMenu()">Instructor</a>
+        }
+        <span class="user-pill">{{ user.name }}</span>
+        <button class="btn-ghost" type="button" (click)="logout()">Log out</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active" (click)="closeMenu()">Log in</a>
+        <a routerLink="/register" class="btn-cta" (click)="closeMenu()">Get Started</a>
+      }
+    </nav>
+  </div>
+</header>

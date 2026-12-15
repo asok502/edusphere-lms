@@ -1,0 +1,136 @@
+<div class="dashboard-page container">
+  <div class="page-header">
+    <div>
+      <h1>Instructor Dashboard</h1>
+      <p>Manage your courses and track how students are engaging with them.</p>
+    </div>
+    <button class="btn-primary" (click)="toggleCreateForm()">
+      {{ showCreateForm() ? 'Cancel' : '+ New Course' }}
+    </button>
+  </div>
+
+  @if (showCreateForm()) {
+    <form class="panel create-form" [formGroup]="courseForm" (ngSubmit)="createCourse()">
+      <h2>Create a new course</h2>
+      <div class="form-grid">
+        <div class="form-field span-2">
+          <label for="title">Title</label>
+          <input id="title" type="text" formControlName="title" placeholder="e.g. Advanced TypeScript Patterns" />
+        </div>
+        <div class="form-field span-2">
+          <label for="description">Description</label>
+          <textarea id="description" formControlName="description" placeholder="What will students learn?"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="category">Category</label>
+          <select id="category" formControlName="category">
+            @for (category of categories; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="price">Price (USD)</label>
+          <input id="price" type="number" step="0.01" min="0" formControlName="price" />
+        </div>
+        <div class="form-field span-2">
+          <label for="thumbnailUrl">Thumbnail URL (optional)</label>
+          <input id="thumbnailUrl" type="text" formControlName="thumbnailUrl" placeholder="https://..." />
+        </div>
+      </div>
+      <button type="submit" class="btn-primary" [disabled]="isCreatingCourse()">
+        {{ isCreatingCourse() ? 'Creating...' : 'Create Course' }}
+      </button>
+    </form>
+  }
+
+  <section class="panel">
+    <h2>My Courses</h2>
+    @if (isLoadingCourses()) {
+      <p class="status-text">Loading courses...</p>
+    } @else if (myCourses().length === 0) {
+      <p class="status-text">You haven't published any courses yet. Create your first one above.</p>
+    } @else {
+      <table class="course-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Lessons</th>
+            <th>Students</th>
+            <th>Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (course of myCourses(); track course.id) {
+            <tr [class.selected]="selectedCourseId() === course.id" (click)="selectCourseForLesson(course.id)">
+              <td class="title-cell">{{ course.title }}</td>
+              <td>{{ course.category }}</td>
+              <td>{{ course.price === 0 ? 'Free' : '$' + course.price.toFixed(2) }}</td>
+              <td>{{ course.lessons.length }}</td>
+              <td>{{ course.enrollmentCount }}</td>
+              <td>{{ course.averageRating.toFixed(1) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+
+  <section class="panel">
+    <h2>Add a lesson</h2>
+    @if (myCourses().length === 0) {
+      <p class="status-text">Create a course first, then add lessons to it here.</p>
+    } @else {
+      <form [formGroup]="lessonForm" (ngSubmit)="addLesson()">
+        <div class="form-field">
+          <label for="targetCourse">Course</label>
+          <select id="targetCourse" [value]="selectedCourseId()" (change)="onCourseSelectChange($event)">
+            @for (course of myCourses(); track course.id) {
+              <option [value]="course.id">{{ course.title }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-field span-2">
+            <label for="lessonTitle">Lesson title</label>
+            <input id="lessonTitle" type="text" formControlName="title" placeholder="e.g. Setting up your environment" />
+          </div>
+          <div class="form-field span-2">
+            <label for="lessonContent">Content</label>
+            <textarea id="lessonContent" formControlName="content" placeholder="Lesson text or notes"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="videoUrl">Video URL (optional)</label>
+            <input id="videoUrl" type="text" formControlName="videoUrl" placeholder="https://..." />
+          </div>
+          <div class="form-field">
+            <label for="orderIndex">Order</label>
+            <input id="orderIndex" type="number" min="1" formControlName="orderIndex" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="isAddingLesson()">
+          {{ isAddingLesson() ? 'Adding...' : 'Add Lesson' }}
+        </button>
+      </form>
+    }
+  </section>
+
+  @if (stats().length > 0) {
+    <section class="chart-grid">
+      <div class="panel chart-panel">
+        <h2>Enrollment by course</h2>
+        <div class="chart-box">
+          <app-chart type="bar" [data]="enrollmentChartData" [options]="barChartOptions" />
+        </div>
+      </div>
+      <div class="panel chart-panel">
+        <h2>Rating breakdown</h2>
+        <div class="chart-box">
+          <app-chart type="doughnut" [data]="ratingChartData" [options]="doughnutChartOptions" />
+        </div>
+      </div>
+    </section>
+  }
+</div>

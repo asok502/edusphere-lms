@@ -1,0 +1,149 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #ececf2;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316);
+  color: #fff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1f2937;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+
+  span {
+    width: 24px;
+    height: 2px;
+    background: #374151;
+    border-radius: 2px;
+  }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  a {
+    text-decoration: none;
+    color: #4b5563;
+    font-weight: 500;
+    font-size: 0.95rem;
+
+    &.active,
+    &:hover {
+      color: #7c3aed;
+    }
+  }
+}
+
+.user-pill {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4b5563;
+  background: #f3f4f6;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.btn-ghost {
+  background: none;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #a78bfa;
+    color: #7c3aed;
+  }
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: #fff !important;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    border-bottom: 1px solid #ececf2;
+    transition: max-height 0.25s ease;
+
+    &.open {
+      max-height: 400px;
+      padding: 10px 24px 18px;
+    }
+
+    a,
+    .btn-ghost,
+    .user-pill,
+    .btn-cta {
+      padding: 12px 0;
+      text-align: left;
+      border-radius: 0;
+      background: none !important;
+      border: none;
+      color: #374151 !important;
+    }
+  }
+}

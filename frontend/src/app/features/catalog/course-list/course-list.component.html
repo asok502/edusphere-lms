@@ -1,0 +1,44 @@
+<div class="catalog-page container">
+  <div class="catalog-header">
+    <h1>Browse Courses</h1>
+    <p>{{ totalResults() }} course{{ totalResults() === 1 ? '' : 's' }} available</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="search-box">
+      <input type="search" [formControl]="searchControl" placeholder="Search courses by title or keyword..." />
+    </div>
+
+    <select class="category-select" [value]="selectedCategory()" (change)="onCategorySelectChange($event)">
+      <option value="">All categories</option>
+      @for (category of categories; track category) {
+        <option [value]="category">{{ category }}</option>
+      }
+    </select>
+  </div>
+
+  @if (isLoading()) {
+    <p class="status-text">Loading courses...</p>
+  } @else if (courses().length === 0) {
+    <div class="empty-state">
+      <h3>No courses matched your search</h3>
+      <p>Try a different keyword or clear the category filter.</p>
+    </div>
+  } @else {
+    <div class="course-grid">
+      @for (course of courses(); track course.id) {
+        <app-course-card [course]="course" />
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <div class="pagination">
+        <button class="page-btn" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 0">Prev</button>
+        <span class="page-indicator">Page {{ currentPage() + 1 }} of {{ totalPages() }}</span>
+        <button class="page-btn" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() >= totalPages() - 1">
+          Next
+        </button>
+      </div>
+    }
+  }
+</div>

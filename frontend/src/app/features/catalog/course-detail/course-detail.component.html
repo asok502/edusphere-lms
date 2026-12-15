@@ -1,0 +1,110 @@
+@if (isLoading()) {
+  <p class="status-text container">Loading course...</p>
+} @else if (!course()) {
+  <div class="container status-text">
+    <h2>Course not found</h2>
+    <a routerLink="/courses">Back to catalog</a>
+  </div>
+} @else {
+  <section class="detail-hero">
+    <div class="container detail-hero-inner">
+      <span class="category-tag">{{ course()!.category }}</span>
+      <h1>{{ course()!.title }}</h1>
+      <p class="description">{{ course()!.description }}</p>
+
+      <div class="meta-row">
+        <app-star-rating [rating]="course()!.averageRating" />
+        <span class="dot">&bull;</span>
+        <span>{{ course()!.enrollmentCount }} students</span>
+        <span class="dot">&bull;</span>
+        <span>by {{ course()!.instructorName }}</span>
+      </div>
+
+      @if (myEnrollment(); as enrollment) {
+        <div class="progress-block">
+          <app-progress-bar [percent]="enrollment.progressPercent" />
+          <a [routerLink]="['/learning']" class="btn-secondary">Continue learning</a>
+        </div>
+      } @else {
+        <div class="enroll-block">
+          <span class="price-tag">{{ course()!.price === 0 ? 'Free' : '$' + course()!.price.toFixed(2) }}</span>
+          @if (auth.isLoggedIn) {
+            <button class="btn-primary" (click)="enroll()" [disabled]="isEnrolling()">
+              {{ isEnrolling() ? 'Enrolling...' : 'Enroll Now' }}
+            </button>
+          } @else {
+            <a routerLink="/login" class="btn-primary">Log in to enroll</a>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="container lessons-section">
+    <h2>Course Content</h2>
+    @if (course()!.lessons.length === 0) {
+      <p class="status-text">The instructor hasn't published any lessons yet.</p>
+    } @else {
+      <ol class="lesson-list">
+        @for (lesson of course()!.lessons; track lesson.id) {
+          <li>
+            @if (myEnrollment()) {
+              <a [routerLink]="['/learning', course()!.id, 'lessons', lesson.id]" class="lesson-link">
+                <span class="lesson-index">{{ lesson.orderIndex }}</span>
+                {{ lesson.title }}
+              </a>
+            } @else {
+              <span class="lesson-link locked">
+                <span class="lesson-index">{{ lesson.orderIndex }}</span>
+                {{ lesson.title }}
+              </span>
+            }
+          </li>
+        }
+      </ol>
+      @if (myEnrollment()) {
+        <a [routerLink]="['/learning', course()!.id, 'quiz']" class="quiz-link">Take the course quiz &rarr;</a>
+      }
+    }
+  </section>
+
+  <section class="container reviews-section">
+    <h2>Student Reviews ({{ reviews().length }})</h2>
+
+    @if (myEnrollment()) {
+      <form class="review-form" [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+        <div class="form-field">
+          <label for="rating">Your rating</label>
+          <select id="rating" formControlName="rating">
+            @for (option of ratingOptions; track option) {
+              <option [value]="option">{{ option }} star{{ option === 1 ? '' : 's' }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="comment">Your review</label>
+          <textarea id="comment" formControlName="comment" placeholder="What did you think of this course?"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="isSubmittingReview()">
+          {{ isSubmittingReview() ? 'Posting...' : 'Post Review' }}
+        </button>
+      </form>
+    }
+
+    @if (reviews().length === 0) {
+      <p class="status-text">No reviews yet. Be the first to share your thoughts.</p>
+    } @else {
+      <div class="review-list">
+        @for (review of reviews(); track review.id) {
+          <div class="review-item">
+            <div class="review-header">
+              <span class="review-author">{{ review.studentName }}</span>
+              <app-star-rating [rating]="review.rating" [showValue]="false" />
+            </div>
+            <p class="review-comment">{{ review.comment }}</p>
+          </div>
+        }
+      </div>
+    }
+  </section>
+}

@@ -1,0 +1,65 @@
+<section class="hero">
+  <div class="hero-inner container">
+    <div class="hero-copy">
+      <span class="eyebrow">Over 40,000 learners and counting</span>
+      <h1>Learn the skills that move your career forward.</h1>
+      <p>
+        EduSphere connects you with instructors who are still doing the work they teach. Take a course,
+        track your progress, and prove what you've learned with built-in quizzes.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/courses" class="btn-primary">Explore Courses</a>
+        <a routerLink="/register" class="btn-secondary">Start Teaching</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="floating-card card-1">
+        <span class="card-title">Intro to React</span>
+        <span class="card-sub">12,430 students</span>
+      </div>
+      <div class="floating-card card-2">
+        <span class="card-title">Data Analysis with Python</span>
+        <span class="card-sub">★ 4.8 average rating</span>
+      </div>
+      <div class="hero-blob"></div>
+    </div>
+  </div>
+</section>
+
+<section class="categories container">
+  <h2>Explore by category</h2>
+  <div class="category-grid">
+    @for (category of categories; track category.name) {
+      <a routerLink="/courses" [queryParams]="{ category: category.name }" class="category-chip">
+        {{ category.name }}
+      </a>
+    }
+  </div>
+</section>
+
+<section class="featured container">
+  <div class="section-header">
+    <h2>Featured courses</h2>
+    <a routerLink="/courses" class="see-all">See all courses &rarr;</a>
+  </div>
+
+  @if (loadError()) {
+    <p class="empty-state">Couldn't load featured courses right now. Try the full catalog instead.</p>
+  } @else if (featuredCourses().length === 0) {
+    <p class="empty-state">Loading courses...</p>
+  } @else {
+    <div class="course-grid">
+      @for (course of featuredCourses(); track course.id) {
+        <app-course-card [course]="course" />
+      }
+    </div>
+  }
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <h2>Ready to build something new?</h2>
+    <p>Create an account in under a minute and enroll in your first course today.</p>
+    <a routerLink="/register" class="btn-primary light">Get Started for Free</a>
+  </div>
+</section>

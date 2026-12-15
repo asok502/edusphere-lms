@@ -1,0 +1,34 @@
+<div class="learning-page container">
+  <h1>My Learning</h1>
+
+  @if (isLoading()) {
+    <p class="status-text">Loading your courses...</p>
+  } @else if (enrollments().length === 0) {
+    <div class="empty-state">
+      <h3>You haven't enrolled in anything yet</h3>
+      <p>Browse the catalog and find a course that fits your goals.</p>
+      <a routerLink="/courses" class="btn-primary">Browse Courses</a>
+    </div>
+  } @else {
+    <div class="enrollment-list">
+      @for (enrollment of enrollments(); track enrollment.id) {
+        <div class="enrollment-card">
+          <div class="enrollment-info">
+            <h3>{{ enrollment.course.title }}</h3>
+            <p class="instructor">by {{ enrollment.course.instructorName }}</p>
+            <app-progress-bar [percent]="enrollment.progressPercent" />
+          </div>
+          <div class="enrollment-actions">
+            @if (enrollment.completed) {
+              <span class="completed-badge">Completed</span>
+            }
+            <a [routerLink]="firstLessonLink(enrollment)" class="btn-secondary">
+              {{ enrollment.progressPercent > 0 ? 'Continue' : 'Start' }}
+            </a>
+            <a [routerLink]="['/learning', enrollment.course.id, 'quiz']" class="quiz-link">Take Quiz</a>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
