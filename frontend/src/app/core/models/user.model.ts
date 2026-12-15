@@ -1,4 +1,4 @@
-export type UserRole = 'STUDENT' | 'INSTRUCTOR';
+export type UserRole = 'STUDENT' | 'INSTRUCTOR' | 'ADMIN';
 
 export interface User {
   id: number;
@@ -9,10 +9,7 @@ export interface User {
 
 export interface AuthResponse {
   token: string;
-  id: number;
-  name: string;
-  email: string;
-  role: UserRole;
+  user: User;
 }
 
 export interface LoginRequest {

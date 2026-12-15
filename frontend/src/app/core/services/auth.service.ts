@@ -61,9 +61,8 @@ export class AuthService {
 
   private persistSession(res: AuthResponse): void {
     this.token = res.token;
-    const user: User = { id: res.id, name: res.name, email: res.email, role: res.role };
-    this.currentUserSubject.next(user);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: res.token, user } satisfies StoredSession));
+    this.currentUserSubject.next(res.user);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: res.token, user: res.user } satisfies StoredSession));
   }
 
   private restoreSession(): StoredSession | null {

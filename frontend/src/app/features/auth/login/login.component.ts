@@ -37,9 +37,9 @@ export class LoginComponent {
 
     this.auth.login(this.form.getRawValue()).subscribe({
       next: (res) => {
-        this.toast.success(`Welcome back, ${res.name.split(' ')[0]}.`);
+        this.toast.success(`Welcome back, ${res.user.name.split(' ')[0]}.`);
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-        this.router.navigateByUrl(returnUrl ?? (res.role === 'INSTRUCTOR' ? '/instructor' : '/learning'));
+        this.router.navigateByUrl(returnUrl ?? (res.user.role === 'INSTRUCTOR' ? '/instructor' : '/learning'));
       },
       error: (err) => {
         this.submitting.set(false);

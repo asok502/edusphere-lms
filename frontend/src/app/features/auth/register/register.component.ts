@@ -39,8 +39,8 @@ export class RegisterComponent {
 
     this.auth.register(this.form.getRawValue()).subscribe({
       next: (res) => {
-        this.toast.success(`Account created. Welcome to EduSphere, ${res.name.split(' ')[0]}.`);
-        this.router.navigateByUrl(res.role === 'INSTRUCTOR' ? '/instructor' : '/learning');
+        this.toast.success(`Account created. Welcome to EduSphere, ${res.user.name.split(' ')[0]}.`);
+        this.router.navigateByUrl(res.user.role === 'INSTRUCTOR' ? '/instructor' : '/learning');
       },
       error: (err) => {
         this.submitting.set(false);
