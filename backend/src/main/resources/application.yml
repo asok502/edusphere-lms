@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: edusphere-backend
+  profiles:
+    active: dev
+
+server:
+  port: 8082
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:edusphere-dev-secret-key-change-me-before-shipping-this-anywhere-real}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origin: ${CORS_ORIGIN:http://localhost:4200}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:edusphere;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    com.edusphere: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    # ddl-auto=update is a deliberate tradeoff for this portfolio project - a real production
+    # setup would use Flyway/Liquibase migrations with ddl-auto=validate instead.
+    hibernate:
+      ddl-auto: update
+    show-sql: false
