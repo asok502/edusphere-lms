@@ -1,0 +1,46 @@
+# Render Blueprint - deploys the EduSphere backend as a Docker web service
+# backed by a managed Postgres instance. Frontend is deployed separately
+# (e.g. as a Render Static Site or Vercel/Netlify) pointing its environment.prod
+# apiUrl at this service's URL, or served via the same origin if you put
+# both behind one reverse proxy.
+#
+# Usage: render blueprint deploy  (or connect the repo in the Render dashboard
+# and it will auto-detect this file)
+
+databases:
+  - name: edusphere-db
+    plan: free
+    databaseName: edusphere
+    user: edusphere
+
+services:
+  - type: web
+    name: edusphere-backend
+    runtime: docker
+    repo: https://github.com/your-username/edusphere # TODO: update once the repo is public
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: oregon
+    healthCheckPath: /api/courses
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: edusphere-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: edusphere-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: edusphere-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://edusphere-frontend.onrender.com # TODO: update to the real deployed frontend origin
+      - key: SERVER_PORT
+        value: "8080"
