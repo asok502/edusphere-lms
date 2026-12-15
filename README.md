@@ -9,7 +9,9 @@
 
 A full-stack online learning management system. Instructors publish courses made up of lessons and quizzes, students browse the catalog, enroll, track progress, take quizzes, and leave reviews. Built as a portfolio project to demonstrate a realistic, production-shaped Spring Data JPA backend paired with a standalone-component Angular frontend (built against Angular 21, the latest CLI available at the time — all standalone APIs, functional guards/interceptors, etc. work identically back to Angular 18).
 
-**Live Demo:** _coming soon_
+**Live Demo:** https://edusphere-frontend-osod.onrender.com (API: https://edusphere-backend-pe80.onrender.com/swagger-ui.html)
+
+> Hosted on Render's free tier — the backend spins down after 15 minutes idle, so the first request after a while can take ~30-50s to wake it up.
 
 ---
 
