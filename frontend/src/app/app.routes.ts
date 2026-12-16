@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { instructorGuard, studentGuard } from './core/guards/role.guard';
+import { guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
   {
@@ -9,11 +10,13 @@ export const routes: Routes = [
   },
   {
     path: 'login',
+    canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/login/login.component').then((m) => m.LoginComponent),
     title: 'Log in - EduSphere',
   },
   {
     path: 'register',
+    canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/register/register.component').then((m) => m.RegisterComponent),
     title: 'Create an account - EduSphere',
   },

@@ -2,7 +2,14 @@
   <h1>My Learning</h1>
 
   @if (isLoading()) {
-    <p class="status-text">Loading your courses...</p>
+    <div class="enrollment-list">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="skeleton-row">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-sub"></div>
+        </div>
+      }
+    </div>
   } @else if (enrollments().length === 0) {
     <div class="empty-state">
       <h3>You haven't enrolled in anything yet</h3>

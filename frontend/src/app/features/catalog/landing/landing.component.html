@@ -45,8 +45,18 @@
 
   @if (loadError()) {
     <p class="empty-state">Couldn't load featured courses right now. Try the full catalog instead.</p>
-  } @else if (featuredCourses().length === 0) {
-    <p class="empty-state">Loading courses...</p>
+  } @else if (featuredCourses().length === 0 && !loadError()) {
+    <div class="course-grid">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-thumb"></div>
+          <div class="skeleton-body">
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line"></div>
+          </div>
+        </div>
+      }
+    </div>
   } @else {
     <div class="course-grid">
       @for (course of featuredCourses(); track course.id) {

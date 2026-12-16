@@ -11,6 +11,26 @@ h1 {
   color: var(--color-muted);
 }
 
+.skeleton-row {
+  background: #fff;
+  border: 1px solid #ececf2;
+  border-radius: 16px;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-title {
+  height: 16px;
+  width: 40%;
+}
+
+.skeleton-sub {
+  height: 12px;
+  width: 65%;
+}
+
 .empty-state {
   text-align: center;
   padding: 64px 24px;
